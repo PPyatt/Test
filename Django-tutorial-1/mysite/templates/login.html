@@ -1,0 +1,28 @@
+<!-- The folder named templates and this file login.html were added for the image passward. -->
+
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+</head>
+
+<body>
+    <h2>Login</h2>
+    
+    {% if error %}
+        <p style="color: red">{{error}}</p>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.username.label_tag}}
+        {{ form.username}}<br>
+        {{ form.image }}<br><br>
+
+        <button type="submit">Login with Image</button>
+    </form>
+
+    <p>Need an account? Click here!<a href="{% url 'register' %}">Register here!</a></p>
+    <style>body {text-align: center;}</style>
+    </body>
+    </html>
